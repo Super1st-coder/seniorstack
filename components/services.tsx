@@ -1,12 +1,6 @@
 import { Section } from "@/components/container";
 import { SectionLabel } from "@/components/section-label";
 
-function serviceSpan(index: number) {
-  if (index === 4) return "md:col-span-2 xl:col-span-3";
-  if (index === 3) return "xl:col-span-3";
-  return "xl:col-span-2";
-}
-
 const services = [
   {
     number: "01",
@@ -16,24 +10,30 @@ const services = [
   },
   {
     number: "02",
+    title: "AI Agent Development",
+    description:
+      "Agents that take real actions in your systems, built on the OpenAI API: tool calling, retrieval over your own data, and workflow automation. Evaluated, guarded, and monitored like any production service.",
+  },
+  {
+    number: "03",
     title: "Technical Leadership & Architecture",
     description:
       "Senior judgment on structure, risk, and tradeoffs. System design and technical architecture that stay coherent as the product grows.",
   },
   {
-    number: "03",
+    number: "04",
     title: "MVP to Scale",
     description:
       "A precise first release, followed by the hardening required for real users, real data, and demanding workloads.",
   },
   {
-    number: "04",
+    number: "05",
     title: "Team Augmentation",
     description:
       "Senior engineers embedded in your team. They ship production code and raise the standard of the work around them.",
   },
   {
-    number: "05",
+    number: "06",
     title: "Legacy Modernization",
     description:
       "Aging systems replaced in careful steps, including complex integrations. The business stays up while the foundation becomes something you can own.",
@@ -51,15 +51,15 @@ export function Services() {
         Services
       </h2>
       <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
-        Web applications, AI applications, cloud systems, and algorithm
+        Web applications, AI agents, cloud systems, and algorithm
         development. Architecture and senior capacity, scoped to the work in
         front of you.
       </p>
       <ul className="mt-14 grid gap-4 md:grid-cols-2 xl:grid-cols-6">
-        {services.map((service, index) => (
+        {services.map((service) => (
           <li
             key={service.title}
-            className={`group relative overflow-hidden border border-border bg-surface p-7 transition-[transform,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-border-strong ${serviceSpan(index)}`}
+            className={`group relative overflow-hidden border border-border bg-surface p-7 transition-[transform,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-border-strong xl:col-span-2`}
           >
             <span
               className="absolute inset-y-0 left-0 w-0.5 origin-top scale-y-0 bg-accent transition-transform duration-300 group-hover:scale-y-100"
